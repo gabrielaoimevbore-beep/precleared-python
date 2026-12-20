@@ -361,7 +361,7 @@ class Precleared(_Base):
 
     Args:
         api_key: ``pc_live_...`` key. Optional: without one the keyless
-            allowance applies (10 checks a day per network). Falls back to
+            allowance applies (3 checks a day per network). Falls back to
             the ``PRECLEARED_API_KEY`` environment variable.
         base_url: API origin. Only change this for testing.
         timeout: Seconds to wait for a response. A check can take up to 25
@@ -437,7 +437,8 @@ class Precleared(_Base):
                 Only say ``published`` when the recipient put the address on
                 their own website or a public listing for people to contact them.
             sender_country: Two-letter code for where you send from: ``GB``,
-                ``US``, ``AE`` or ``CA``. Default ``GB``.
+                ``US``, ``CA``, ``DE``, ``FR``, ``AU``, ``IE``, ``NL``, ``ES``,
+                ``IT``, ``LV``, ``AE``, ``EG`` or ``QA``. Default ``GB``.
             existing_customer: True if the recipient has bought from you.
             pitch_relevant: Whether the pitch relates to the recipient's role.
             company_number: UK Companies House number, when you know it.

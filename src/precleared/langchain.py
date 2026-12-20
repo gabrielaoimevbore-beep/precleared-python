@@ -8,7 +8,7 @@ Usage::
 
     from precleared.langchain import precleared_tools
 
-    tools = precleared_tools()                  # keyless, 10 checks a day per network
+    tools = precleared_tools()                  # keyless, 3 checks a day per network
     tools = precleared_tools(api_key="pc_live_...")
     agent = create_react_agent(model, tools)
 """

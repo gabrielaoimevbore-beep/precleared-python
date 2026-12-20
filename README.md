@@ -24,7 +24,7 @@ Python 3.9 or later for the client. The framework extras follow the frameworks' 
 ```python
 from precleared import Precleared
 
-client = Precleared()  # keyless: 10 checks a day per network. Or Precleared("pc_live_...")
+client = Precleared()  # keyless: 3 checks a day per network. Or Precleared("pc_live_...")
 result = client.check("jane@acme.co.uk", pitch="Bookkeeping software for small firms", address_source="unknown")
 if result.ok:
     print("Send, with a footer that meets:", result.footer_text)
@@ -32,7 +32,7 @@ else:
     print(result.verdict, result.next_step, result.receipt_url)
 ```
 
-`check()` takes the same fields as the API: `recipient_email` or `recipient_domain`, `pitch`, `address_source` (`published`, `bought`, `scraped`, `given` or `unknown`), `sender_country` (`GB`, `US`, `AE` or `CA`, default `GB`), `existing_customer`, `pitch_relevant`, `company_number`, `company_name`, `recipient_name`, `recipient_country`, `default_recipient_country`, `suppressed` and `email`. Pass the draft as `email={"subject": ..., "body": ..., "from_name": ..., "from_email": ...}` and the result's `email_check` says whether its footer has an opt-out, names the sender and, where the rule needs one, carries a postal address; the draft is not stored.
+`check()` takes the same fields as the API: `recipient_email` or `recipient_domain`, `pitch`, `address_source` (`published`, `bought`, `scraped`, `given` or `unknown`), `sender_country` (`GB`, `US`, `CA`, `DE`, `FR`, `AU`, `IE`, `NL`, `ES`, `IT`, `LV`, `AE`, `EG` or `QA`, default `GB`), `existing_customer`, `pitch_relevant`, `company_number`, `company_name`, `recipient_name`, `recipient_country`, `default_recipient_country`, `suppressed` and `email`. Pass the draft as `email={"subject": ..., "body": ..., "from_name": ..., "from_email": ...}` and the result's `email_check` says whether its footer has an opt-out, names the sender and, where the rule needs one, carries a postal address; the draft is not stored.
 
 `address_source` defaults to `unknown` and is always sent (the API treats a missing value as `unknown` too). It changes verdicts, so never pass `published` unless the recipient put the address on their website or a public listing for people to contact them.
 
@@ -162,10 +162,10 @@ The API key is never logged, printed or included in an exception.
 
 ## Allowances and limits
 
-- Without a key: 10 checks a day over the REST API, shared by everyone on the same network.
-- With a free key (`https://precleared.dev/get-key`, no card): 100 checks a day for the first 14 days, then 25 a day over the REST API and 100 over MCP.
+- Without a key: 3 checks a day over the REST API (100 a day over MCP), shared by everyone on the same network.
+- With a free key (`https://precleared.dev/get-key`, no card): 100 checks a day for 14 days from its first check, then 100 a month over the REST API (100 a day over MCP).
 - 60 checks a minute per key. Above that the API returns 429 `rate_limited` with `retry_after`.
-- Days run on UK time. For more, £15 a month keeps 100 checks a day, or buy a pack: £9 for 300 checks (a key's first purchase) or £39 for 2,000. Pack checks are used after the day's free checks, never expire and stack on the same key. When no credits are left the API returns 402 with `buy_url`.
+- Days run on UK time. For more, £15 a month keeps 100 checks a day, or buy a pack: £9 for 300 checks (a key's first purchase) or £39 for 2,000. Pack checks are used after the free checks, never expire and stack on the same key. When no credits are left the API returns 402 with `buy_url`.
 - A check can take up to 25 seconds when a register or website is slow; the client's default timeout is 30 seconds.
 
 ## Configuration
