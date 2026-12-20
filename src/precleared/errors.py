@@ -63,8 +63,9 @@ class PaymentRequired(PreclearedError):
 class DailyLimit(PreclearedError):
     """HTTP 429 ``daily_limit``: the free daily allowance is used up.
 
-    Keyless use allows 10 REST checks a day, shared by everyone on the same
-    network. A free key allows 100 a day for its first 14 days, then 25 a day.
+    Keyless use allows 3 REST checks a day, shared by everyone on the same
+    network. A free key allows 100 a day for 14 days from its first check,
+    then 100 a month over the REST API.
 
     Attributes:
         get_key_url: Where to get a free key.
